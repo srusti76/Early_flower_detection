@@ -2,6 +2,9 @@
 #request :Allows our backend to access information sent by the frontend.
 from flask import Flask,request
 import os
+#werkzeug.utils helps flask to handle https ,url requests
+from werkzeug.utils import secure_filename
+
 #creates a instance of flask.__name__:built in variable that stores current file or module.
 app=Flask(__name__)
 #creating a route
@@ -21,12 +24,17 @@ def upload_image():
     if 'image' not in request.files:
         return {"error": "No image uploaded"},400
     image = request.files['image']
+    filename = secure_filename(image.filename)
+    if not image.filename.lower().endswith(('.jpg','.jpeg','.png')):
+                 return {"error":"Please upload a valid image"},400
     return {
         "status":"success",
         "message":"Image received successfully",
         "filename":image.filename
-    }
+    } 
+
 #start the server
 if __name__== '__main__':
     #builds local server
     app.run(debug=True)
+
