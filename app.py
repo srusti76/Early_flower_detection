@@ -7,6 +7,8 @@ from werkzeug.utils import secure_filename
 
 #creates a instance of flask.__name__:built in variable that stores current file or module.
 app=Flask(__name__)
+UPLOAD_FOLDER='uploads'
+app.config['UPLOAD_FOLDER']=UPLOAD_FOLDER
 #creating a route
 #GET API's
 @app.route('/')
@@ -25,6 +27,8 @@ def upload_image():
         return {"error": "No image uploaded"},400
     image = request.files['image']
     filename = secure_filename(image.filename)
+    file_path= os.path.join(app.config['UPLOAD_FOLDER'],filename)
+    image.save(file_path)
     if not image.filename.lower().endswith(('.jpg','.jpeg','.png')):
                  return {"error":"Please upload a valid image"},400
     return {
